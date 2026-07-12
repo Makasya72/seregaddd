@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11180f" />
+  <meta name="description" content="365 дней до дембеля Серёги Степанова — календарь службы и точный счётчик оставшихся дней." />
+  <title>365 дней до дембеля — Серёга Степанов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Russo+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-glow page-glow--one"></div>
+  <div class="page-glow page-glow--two"></div>
+
+  <header class="hero">
+    <nav class="topbar container" aria-label="Главная навигация">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand__star">★</span>
+        <span>ДМБ 2027</span>
+      </a>
+      <a class="topbar__link" href="#calendar">Календарь службы</a>
+    </nav>
+
+    <div class="hero__content container" id="top">
+      <div class="hero__eyebrow">Срочная служба • старт 9 июля 2026</div>
+      <h1>Серёга Степанов</h1>
+      <p class="hero__subtitle">365 дней до дембеля</p>
+
+      <section class="countdown-card" aria-labelledby="countdown-title">
+        <p id="countdown-title" class="countdown-card__label">До дембеля осталось</p>
+        <div class="countdown-card__number" id="daysLeft">365</div>
+        <div class="countdown-card__unit" id="daysWord">дней</div>
+
+        <div class="countdown-card__time" aria-label="Точный обратный отсчёт">
+          <div><strong id="hoursLeft">00</strong><span>часов</span></div>
+          <div><strong id="minutesLeft">00</strong><span>минут</span></div>
+          <div><strong id="secondsLeft">00</strong><span>секунд</span></div>
+        </div>
+
+        <p class="countdown-card__date">Дембель: <strong>9 июля 2027 года</strong></p>
+      </section>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span></span>
+        Листай к календарю
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats-section container" aria-label="Статистика службы">
+      <article class="stat-card">
+        <span class="stat-card__icon">✓</span>
+        <div><strong id="servedDays">0</strong><span>дней позади</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-card__icon">⌛</span>
+        <div><strong id="remainingDays">365</strong><span>дней впереди</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-card__icon">%</span>
+        <div><strong id="progressPercent">0%</strong><span>службы пройдено</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-card__icon">★</span>
+        <div><strong id="serviceDay">1</strong><span>день службы</span></div>
+      </article>
+    </section>
+
+    <section class="progress-section container" aria-labelledby="progress-title">
+      <div class="section-heading section-heading--row">
+        <div>
+          <span class="section-kicker">Путь домой</span>
+          <h2 id="progress-title">Прогресс службы</h2>
+        </div>
+        <div class="progress-section__value" id="progressLabel">0 из 365</div>
+      </div>
+      <div class="progress-track" aria-label="Прогресс службы">
+        <div class="progress-track__fill" id="progressFill"></div>
+        <span class="progress-track__marker" id="progressMarker">★</span>
+      </div>
+      <div class="progress-dates">
+        <span>9 июля 2026</span>
+        <span>9 июля 2027</span>
+      </div>
+    </section>
+
+    <section class="calendar-section" id="calendar">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Каждый день имеет значение</span>
+          <h2>Календарь 365 дней</h2>
+          <p>Пройденные дни отмечаются автоматически. Сегодня выделен золотой рамкой.</p>
+        </div>
+
+        <div class="calendar-toolbar">
+          <button class="month-nav" id="prevMonth" type="button" aria-label="Предыдущий месяц">←</button>
+          <div class="month-title" id="monthTitle">Июль 2026</div>
+          <button class="month-nav" id="nextMonth" type="button" aria-label="Следующий месяц">→</button>
+        </div>
+
+        <div class="calendar-legend" aria-label="Обозначения календаря">
+          <span><i class="legend-dot legend-dot--passed"></i>Пройдено</span>
+          <span><i class="legend-dot legend-dot--today"></i>Сегодня</span>
+          <span><i class="legend-dot legend-dot--future"></i>Впереди</span>
+        </div>
+
+        <div class="calendar-card">
+          <div class="weekdays" aria-hidden="true">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Календарь службы"></div>
+        </div>
+
+        <div class="month-progress">
+          <div>
+            <span>В этом месяце пройдено</span>
+            <strong id="monthProgressText">0 из 23 дней</strong>
+          </div>
+          <div class="month-progress__track"><span id="monthProgressFill"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section container">
+      <div class="quote-card">
+        <span class="quote-card__mark">“</span>
+        <p id="dailyQuote">Не считай дни — делай так, чтобы каждый день считался.</p>
+        <span class="quote-card__caption">До дома всё ближе</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer__content">
+      <span>Серёга Степанов • ДМБ 09.07.2027</span>
+      <button type="button" id="shareButton">Поделиться отсчётом</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Ссылка скопирована</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
